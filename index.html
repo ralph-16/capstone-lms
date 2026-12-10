@@ -427,6 +427,21 @@ td.tnum{font-family:var(--mono); font-size:11.5px; color:var(--ink-soft); white-
 .term-input{display:flex; gap:6px; padding:6px 8px; border-top:1px solid #222838; background:#131722}
 .term-input span{color:#5D6B85; font-family:var(--mono); font-size:11.5px; padding-top:2px}
 .term-input input{flex:1; background:none; border:0; color:#D7DFEC; font-family:var(--mono); font-size:11.5px; outline:none; padding:2px}
+/* Web view: the coding lab renders the page in a sandboxed frame */
+.term-body.preview-body{padding:0; white-space:normal; max-height:none; height:330px; display:flex; flex-direction:column; font-family:var(--ui); font-size:12px; color:var(--ink)}
+.preview-bar{display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:6px 9px; background:#151925; border-bottom:1px solid #222838; color:#9AA6BA; font-size:10.5px}
+.preview-bar .files{display:flex; gap:5px; flex-wrap:wrap}
+.preview-bar .pf{display:inline-flex; align-items:center; gap:4px; font-family:var(--mono); font-size:10px; color:#B9C4D8; background:#1D2331; border:1px solid #2A3245; border-radius:4px; padding:1px 5px}
+.preview-bar .pf svg{width:10px; height:10px}
+.preview-bar .spacer{flex:1 1 auto}
+.preview-bar .btn.sm{background:#1B2130; border-color:#2A3245; color:#DCE3F2; padding:4px 8px; font-size:10.5px}
+.preview-frame{flex:1; width:100%; min-height:0; border:0; background:#fff; display:block}
+.preview-note{margin:0; padding:6px 9px; background:#151925; border-top:1px solid #222838; color:#7C8798; font-size:10px; line-height:1.4}
+.preview-empty{display:flex; gap:10px; align-items:flex-start; padding:16px 14px; color:#C9D3E4; font-family:var(--ui); font-size:12px; white-space:normal}
+.preview-empty strong{display:block; color:#E3E9F5; font-size:12.5px; margin-bottom:3px}
+.preview-empty p{margin:0 0 9px; color:#8F9AAE; line-height:1.5}
+.preview-empty svg{width:16px; height:16px; color:#8F9AAE; margin-top:2px}
+@media (max-width:620px){ .term-body.preview-body{height:300px} }
 .task-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-sm); padding:12px 13px}
 .task-card h4{font-size:13px; margin-bottom:4px}
 .task-card p{font-size:11.5px; color:var(--ink-soft); line-height:1.5}
@@ -961,10 +976,11 @@ function seedState() {
             'data/sample.csv':'name,program\nJamie Reyes,BS Computer Science\nSam Flores,BS Computer Science\n'
           } },
         p2:{ name:'JavaScript · Form validation', language:'JavaScript', active:'app.js',
-          tree:[{path:'app.js'},{path:'index.html'},{path:'README.md'}],
+          tree:[{path:'app.js'},{path:'index.html'},{path:'styles.css'},{path:'README.md'}],
           contents:{
             'app.js':'// Form validation practice\n// Task: validate the name and email fields, then log the result.\n\nconst form = { name: "Jamie Reyes", email: "jamie@example.com" };\n\nfunction isEmail(value) {\n  return /^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(value);\n}\n\nfunction validate(record) {\n  const errors = [];\n  if (!record.name.trim()) {\n    errors.push("Name is required");\n  }\n  if (!isEmail(record.email.trim())) {\n    errors.push("Enter a valid email address");\n  }\n  return errors;\n}\n\nconst errors = validate(form);\nconsole.log("Errors found: " + errors.length);\nconsole.log("Validation finished");\n',
             'index.html':'<!DOCTYPE html>\n<html lang="en">\n<head><meta charset="utf-8"><title>Feedback form</title></head>\n<body>\n  <form id="feedback">\n    <label for="name">Name</label>\n    <input id="name" name="name">\n    <label for="email">Email</label>\n    <input id="email" name="email">\n    <button type="submit">Send</button>\n  </form>\n</body>\n</html>\n',
+            'styles.css':'body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; padding: 24px; background: #f5f7fb; color: #1d2433; }\nform { display: grid; gap: 8px; max-width: 340px; background: #fff; border: 1px solid #e2e6ef; border-radius: 10px; padding: 16px; }\nlabel { font-size: 12px; font-weight: 600; }\ninput { padding: 8px 10px; border: 1px solid #cfd6e4; border-radius: 7px; font-size: 13px; }\ninput:focus { outline: 2px solid #2163e9; outline-offset: 1px; }\nbutton { padding: 9px 12px; border: 0; border-radius: 7px; background: #2163e9; color: #fff; font-weight: 600; cursor: pointer; }\nbutton:hover { background: #1a52c4; }\n',
             'README.md':'# Form validation practice\n\nValidate the seeded record, then print the number of errors.\nRun with `node app.js` in the simulated terminal.\n'
           } }
       }
@@ -990,7 +1006,20 @@ function loadState() {
     var parsed = JSON.parse(raw);
     if (!parsed || !parsed.users || !parsed.courses) return seed;
     // Merge so a demo added to seed data still appears after an upgrade.
-    return Object.assign(seed, parsed, { ide:Object.assign(seed.ide, parsed.ide || {}) });
+    var seedFiles = seed.ide.files;
+    var merged = Object.assign(seed, parsed, { ide:Object.assign(seed.ide, parsed.ide || {}) });
+    // Add starter files that a saved project does not have yet. Saved edits are kept.
+    Object.keys(seedFiles).forEach(function (k) {
+      var fresh = seedFiles[k], saved = merged.ide.files[k];
+      if (!saved) { merged.ide.files[k] = fresh; return; }
+      fresh.tree.forEach(function (f) {
+        if (!Object.prototype.hasOwnProperty.call(saved.contents, f.path)) {
+          saved.contents[f.path] = fresh.contents[f.path];
+          saved.tree.push(f);
+        }
+      });
+    });
+    return merged;
   } catch (e) {
     storageOK = false;
     return seed;
@@ -2702,19 +2731,20 @@ function codingView(user) {
         '</div>' +
         '<div class="term">' +
           '<div class="term-tabs" role="tablist" aria-label="Output panel">' +
-            ['Terminal','Output','Problems'].map(function (t) {
+            ['Terminal','Output','Problems','Web view'].map(function (t) {
               return '<button role="tab" aria-selected="' + (V.termTab === t) + '" data-act="term-tab" data-tab="' + t + '">' + t + '</button>';
             }).join('') +
-            '<span class="right">' + ic('terminal') + 'Simulated</span>' +
+            '<span class="right">' + (V.termTab === 'Web view' ? ic('eye') + 'Sandboxed' : ic('terminal') + 'Simulated') + '</span>' +
           '</div>' +
-          '<div class="term-body" id="term-body" tabindex="0" aria-live="polite">' + termBodyMarkup(proj, code) + '</div>' +
-          '<form class="term-input" id="term-form" autocomplete="off">' +
-            '<span aria-hidden="true">$</span>' +
-            '<label class="sr-only" for="term-cmd">Terminal command</label>' +
-            '<input id="term-cmd" placeholder="help · python main.py · node app.js · clear" autocomplete="off">' +
-          '</form>' +
+          '<div class="term-body' + (V.termTab === 'Web view' ? ' preview-body' : '') + '" id="term-body" tabindex="0" aria-live="' + (V.termTab === 'Web view' ? 'off' : 'polite') + '">' + termBodyMarkup(proj, code) + '</div>' +
+          (V.termTab === 'Web view' ? '' :
+            '<form class="term-input" id="term-form" autocomplete="off">' +
+              '<span aria-hidden="true">$</span>' +
+              '<label class="sr-only" for="term-cmd">Terminal command</label>' +
+              '<input id="term-cmd" placeholder="help · python main.py · node app.js · clear" autocomplete="off">' +
+            '</form>') +
         '</div>' +
-        '<p class="fine" id="ide-hint">Tab inserts two spaces. Press Ctrl+Space for snippets. The terminal supports help, clear, python main.py and node app.js. Output is predefined for the seeded examples.</p>' +
+        '<p class="fine" id="ide-hint">Tab inserts two spaces. Press Ctrl+Space for snippets. The terminal supports help, clear, python main.py and node app.js. The Web view tab renders the HTML, CSS and JavaScript files in a sandboxed frame.</p>' +
       '</div>' +
     '</div>';
 }
@@ -3665,7 +3695,7 @@ function setIdeStatus(text, running) {
 function runIde() {
   var proj = currentProject();
   var code = proj.contents[proj.active] || '';
-  V.termTab = 'Output';
+  if (V.termTab !== 'Web view') V.termTab = 'Output';
   V.ideRunning = true;
   V.termLog.push({ type:'cmd', text:(proj.language === 'Python' ? 'python ' : 'node ') + proj.active });
   render();
@@ -3681,7 +3711,53 @@ function runIde() {
     toast(res.recognized ? 'Run finished (simulated output).' : 'The demo runner cannot execute this code.', res.recognized ? 'ok' : 'warn');
   }, 650);
 }
+/* ---------- Coding lab: web view ---------- */
+function webPreviewDoc(proj) {
+  var html = proj.contents['index.html'];
+  if (html == null) return '';
+  var css = proj.contents['styles.css'];
+  var js = proj.contents['app.js'] != null ? proj.contents['app.js'] : proj.contents['script.js'];
+  var doc = String(html);
+  // Block every network request, so the frame cannot reach the app or the internet.
+  var csp = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; img-src data: blob:; font-src data:; form-action \'none\'; base-uri \'none\'">';
+  doc = /<head[^>]*>/i.test(doc) ? doc.replace(/<head[^>]*>/i, function (m) { return m + '\n' + csp; }) : csp + '\n' + doc;
+  if (css && doc.indexOf('styles.css') === -1) {
+    var styleTag = '<style>\n' + css + '\n</style>';
+    doc = /<\/head>/i.test(doc) ? doc.replace(/<\/head>/i, styleTag + '\n</head>') : styleTag + '\n' + doc;
+  }
+  if (js && doc.indexOf('app.js') === -1 && doc.indexOf('script.js') === -1) {
+    var scriptTag = '<script>\n' + js + '\n<\/script>';
+    doc = /<\/body>/i.test(doc) ? doc.replace(/<\/body>/i, scriptTag + '\n</body>') : doc + '\n' + scriptTag;
+  }
+  return doc;
+}
+function webPreviewMarkup(proj) {
+  if (proj.language !== 'JavaScript' || proj.contents['index.html'] == null) {
+    return '<div class="preview-empty">' + ic('info') +
+      '<div><strong>The web view shows HTML, CSS and JavaScript projects.</strong>' +
+      '<p>This project is ' + esc(proj.language) + '. Use the Terminal tab, or open the JavaScript project to see a page.</p>' +
+      '<button class="btn sm" data-act="ide-project-open" data-id="p2">Open the JavaScript project</button></div></div>';
+  }
+  var files = ['index.html', 'styles.css', 'app.js'].filter(function (f) { return proj.contents[f] != null; });
+  return '<div class="preview-bar"><span class="files">' +
+      files.map(function (f) { return '<span class="pf">' + ic('file') + esc(f) + '</span>'; }).join('') +
+      '</span><span class="spacer"></span>' +
+      '<button class="btn sm" data-act="ide-preview-refresh">' + ic('refresh') + 'Refresh</button></div>' +
+    '<iframe class="preview-frame" id="ide-preview" title="Web view of the project" sandbox="allow-scripts allow-forms allow-modals" referrerpolicy="no-referrer" srcdoc="' + esc(webPreviewDoc(proj)) + '"></iframe>' +
+    '<p class="preview-note">Sandboxed preview of the files as they are now. No network, no cookies, no access to this app.</p>';
+}
+function refreshWebPreview() {
+  var frame = document.getElementById('ide-preview');
+  if (!frame) return;
+  frame.srcdoc = webPreviewDoc(currentProject());
+}
+var previewTimer = null;
+function schedulePreviewRefresh() {
+  clearTimeout(previewTimer);
+  previewTimer = setTimeout(refreshWebPreview, 700);
+}
 function termBodyMarkup(proj, code) {
+  if (V.termTab === 'Web view') return webPreviewMarkup(proj);
   if (V.termTab === 'Output') {
     return V.lastRun ? esc(V.lastRun) : '<span class="dim">No run yet. Press Run to use the simulated runner.</span>';
   }
@@ -4142,6 +4218,11 @@ function onClick(event) {
       break;
     }
     case 'term-tab': V.termTab = el.getAttribute('data-tab'); render(); break;
+    case 'ide-preview-refresh': refreshWebPreview(); break;
+    case 'ide-project-open':
+      S.ide.project = id; V.termLog = []; V.lastRun = '';
+      persist(); render();
+      break;
     case 'snippet-insert': insertSnippet(parseInt(el.getAttribute('data-i'), 10)); break;
     /* -- users -- */
     case 'user-open': userModal(id); break;
@@ -4280,6 +4361,7 @@ function onInput(event) {
     persistIdeOnly();
     syncEditorChrome();
     maybeSnippets(false);
+    if (V.termTab === 'Web view') schedulePreviewRefresh();
     return;
   }
 }
