@@ -427,21 +427,64 @@ td.tnum{font-family:var(--mono); font-size:11.5px; color:var(--ink-soft); white-
 .term-input{display:flex; gap:6px; padding:6px 8px; border-top:1px solid #222838; background:#131722}
 .term-input span{color:#5D6B85; font-family:var(--mono); font-size:11.5px; padding-top:2px}
 .term-input input{flex:1; background:none; border:0; color:#D7DFEC; font-family:var(--mono); font-size:11.5px; outline:none; padding:2px}
-/* Web view: the coding lab renders the page in a sandboxed frame */
-.term-body.preview-body{padding:0; white-space:normal; max-height:none; height:330px; display:flex; flex-direction:column; font-family:var(--ui); font-size:12px; color:var(--ink)}
-.preview-bar{display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:6px 9px; background:#151925; border-bottom:1px solid #222838; color:#9AA6BA; font-size:10.5px}
-.preview-bar .files{display:flex; gap:5px; flex-wrap:wrap}
-.preview-bar .pf{display:inline-flex; align-items:center; gap:4px; font-family:var(--mono); font-size:10px; color:#B9C4D8; background:#1D2331; border:1px solid #2A3245; border-radius:4px; padding:1px 5px}
-.preview-bar .pf svg{width:10px; height:10px}
-.preview-bar .spacer{flex:1 1 auto}
-.preview-bar .btn.sm{background:#1B2130; border-color:#2A3245; color:#DCE3F2; padding:4px 8px; font-size:10.5px}
+/* Coding lab: code on the left, live web view on the right */
+.ide-work{display:grid; gap:10px; grid-template-columns:minmax(0,1fr); align-items:start; min-width:0}
+.ide-console{display:flex; flex-direction:column; gap:8px; min-width:0}
+@media (min-width:1140px){
+  .ide-work{grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr); grid-template-areas:"code view" "console view"; grid-template-rows:auto minmax(0,1fr)}
+  .ide-work > .editor-shell{grid-area:code}
+  .ide-console{grid-area:console; align-self:stretch}
+  .ide-preview{grid-area:view; align-self:stretch}
+}
+.ide-preview{background:#0F1117; border:1px solid #1B2030; border-radius:var(--r-sm); display:flex; flex-direction:column; overflow:hidden; min-height:300px}
+.preview-head{display:flex; align-items:center; gap:7px; flex-wrap:wrap; padding:6px 9px; background:#151925; border-bottom:1px solid #222838; color:#9AA6BA; font-size:10.5px}
+.preview-head .t{display:flex; align-items:center; gap:6px; color:#E3E9F5; font-size:11.5px; font-weight:600}
+.preview-head .t svg{width:13px; height:13px; color:#8FB8FF}
+.preview-head .files{display:flex; gap:4px; flex-wrap:wrap}
+.preview-head .pf{display:inline-flex; align-items:center; gap:4px; font-family:var(--mono); font-size:10px; color:#B9C4D8; background:#1D2331; border:1px solid #2A3245; border-radius:4px; padding:1px 5px}
+.preview-head .pf svg{width:10px; height:10px}
+.preview-head .spacer{flex:1 1 auto}
+.preview-head .pbtn{display:inline-flex; align-items:center; gap:4px; background:#1B2130; border:1px solid #2A3245; color:#AEB9CC; font-size:10px; font-weight:600; padding:3px 7px; border-radius:5px; cursor:pointer}
+.preview-head .pbtn.on{background:#2A3B5C; border-color:#3D5580; color:#DCE7FA}
+.preview-head .pbtn svg{width:11px; height:11px}
+.preview-stage{flex:1; min-height:280px; display:flex; background:#fff}
+.preview-stage.phone{align-items:flex-start; justify-content:center; background:#0A0C12; padding:12px; overflow:auto}
+.preview-stage.phone .preview-frame{width:390px; max-width:100%; flex:none; height:100%; border-radius:10px; box-shadow:0 10px 26px rgba(0,0,0,.5)}
 .preview-frame{flex:1; width:100%; min-height:0; border:0; background:#fff; display:block}
 .preview-note{margin:0; padding:6px 9px; background:#151925; border-top:1px solid #222838; color:#7C8798; font-size:10px; line-height:1.4}
-.preview-empty{display:flex; gap:10px; align-items:flex-start; padding:16px 14px; color:#C9D3E4; font-family:var(--ui); font-size:12px; white-space:normal}
+.preview-empty{display:flex; gap:10px; align-items:flex-start; padding:16px 14px; color:#C9D3E4; font-family:var(--ui); font-size:12px}
 .preview-empty strong{display:block; color:#E3E9F5; font-size:12.5px; margin-bottom:3px}
 .preview-empty p{margin:0 0 9px; color:#8F9AAE; line-height:1.5}
 .preview-empty svg{width:16px; height:16px; color:#8F9AAE; margin-top:2px}
-@media (max-width:620px){ .term-body.preview-body{height:300px} }
+@media (max-width:620px){ .preview-head .files{display:none} .preview-stage{min-height:320px} }
+
+/* Replay library */
+.rl-toolbar{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:14px}
+.rl-toolbar .select{font-size:12px; padding:5px 26px 5px 9px; width:auto}
+.rl-toolbar .count{font-size:11.5px; color:var(--muted); margin-left:auto}
+.rl-continue{display:grid; gap:14px; grid-template-columns:minmax(0,1fr); align-items:center; border:1px solid var(--line); border-radius:var(--r-sm); background:var(--surface); padding:10px; margin-bottom:16px}
+@media (min-width:760px){ .rl-continue{grid-template-columns:210px minmax(0,1fr) auto; gap:16px; padding:12px} }
+.rl-continue .thumb{height:112px}
+.rl-continue h3{margin:0}
+.rl-grid{display:grid; gap:12px; grid-template-columns:minmax(0,1fr)}
+@media (min-width:700px){ .rl-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (min-width:1240px){ .rl-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+.rl-card{display:flex; flex-direction:column; gap:8px; padding:10px}
+.rl-thumb{position:relative; display:flex; flex-direction:column; justify-content:center; gap:5px; height:104px; padding:12px 14px; background:#0F1117; border:1px solid #1B2030; border-radius:8px; overflow:hidden}
+.rl-thumb i{display:block; height:6px; border-radius:3px; background:#2B3346}
+.rl-thumb .line:nth-child(2) i{background:#3A4C6E}
+.rl-thumb .line:nth-child(3) i{background:#2F5D45}
+.rl-thumb .line:nth-child(4) i{background:#4B3F6B}
+.rl-thumb .line:nth-child(5) i{background:#33405A}
+.rl-thumb .line{display:flex; align-items:center; gap:8px}
+.rl-thumb .ln{font-family:var(--mono); font-size:9px; color:#3E4759; width:8px; flex:none}
+.rl-thumb .dur{position:absolute; right:6px; bottom:6px; font-family:var(--mono); font-size:9.5px; color:#D7DFEC; background:rgba(10,12,18,.82); border:1px solid #2A3245; border-radius:4px; padding:1px 5px}
+.rl-thumb .play{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:30px; height:30px; border-radius:50%; background:rgba(76,141,255,.94); color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.rl-thumb .play svg{width:13px; height:13px}
+.rl-card h3{font-size:14.5px; margin:0; line-height:1.35}
+.rl-card .who{font-size:11px; color:var(--muted)}
+.rl-card .bar{margin-top:auto}
+.rl-card .resume{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:10.5px; color:var(--muted); margin-top:4px}
 .task-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-sm); padding:12px 13px}
 .task-card h4{font-size:13px; margin-bottom:4px}
 .task-card p{font-size:11.5px; color:var(--ink-soft); line-height:1.5}
@@ -995,7 +1038,7 @@ var V = {
   page:'overview', id:null, search:'', notif:false, profile:false, sidebar:false,
   filters:{}, termTab:'Terminal', termLog:[], snippet:null, snippetIndex:0,
   playing:false, speed:1, cc:true, t:0, rpSession:null, rpPaintStep:-1, copyMode:false, personalEdit:false, docDirty:false,
-  lastFocus:null, loginErr:''
+  lastFocus:null, loginErr:'', pvPhone:false, rlCourse:'all', rlSort:'recent'
 };
 
 function loadState() {
@@ -1206,7 +1249,9 @@ var ICONS = {
   stop:'<rect x="6" y="6" width="12" height="12" rx="2"/>',
   doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>',
   spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
-  bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>'
+  bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
+  monitor:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>',
+  mobile:'<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.6h2"/>'
 };
 function ic(name, cls) {
   var path = ICONS[name] || ICONS.info;
@@ -2536,32 +2581,91 @@ function checkpointModal() {
 /* ============================================================
    Replay library and player (student)
    ============================================================ */
+function replayThumb(s) {
+  var widths = [64, 48, 71, 40, 57];
+  return '<div class="rl-thumb" aria-hidden="true">' +
+      widths.map(function (w, i) {
+        return '<div class="line"><span class="ln">' + (i + 1) + '</span><i style="width:' + w + '%"></i></div>';
+      }).join('') +
+      '<span class="play">' + ic('play') + '</span>' +
+      '<span class="dur">' + esc(s.duration) + '</span>' +
+    '</div>';
+}
 function replayView(user) {
   if (V.page !== 'replay') return '';
   if (V.id) {
     return replayPlayerPage(user, getSession(V.id));
   }
   stopReplayTimer();
-  var scope = myCourses(user).map(function (c) { return c.id; });
-  var sessions = S.sessions.filter(function (s) { return scope.indexOf(s.courseId) > -1; });
+  var mine = myCourses(user);
+  var scope = mine.map(function (c) { return c.id; });
+  var all = S.sessions.filter(function (s) { return scope.indexOf(s.courseId) > -1; });
+  var courseId = V.rlCourse || 'all';
+  var sort = V.rlSort || 'recent';
+  var sessions = all.filter(function (s) { return courseId === 'all' || s.courseId === courseId; }).slice();
+  sessions.sort(function (a, b) {
+    if (sort === 'title') return a.title.localeCompare(b.title);
+    if (sort === 'steps') return b.checkpoints.length - a.checkpoints.length;
+    return d(b.recordedAt) - d(a.recordedAt);
+  });
+
+  var resume = null;
+  all.forEach(function (s) {
+    var p = S.progress[s.id];
+    if (!p || !s.checkpoints.length) return;
+    if (p.step + 1 >= s.checkpoints.length) return;
+    if (!resume || (p.step || 0) > (S.progress[resume.id].step || 0)) resume = s;
+  });
+  var cont = '';
+  if (resume) {
+    var rp = S.progress[resume.id];
+    var rpct = Math.round(((rp.step + 1) / resume.checkpoints.length) * 100);
+    var rc = getCourse(resume.courseId);
+    cont = '<section class="rl-continue">' + replayThumb(resume) +
+      '<div><span class="chip info">' + ic('play') + 'Continue watching</span>' +
+        '<h3 style="margin-top:7px">' + esc(resume.title) + '</h3>' +
+        '<p class="card-sub">' + esc(rc ? rc.code : '') + ' · step ' + (rp.step + 1) + ' of ' + resume.checkpoints.length + ' · ' + rpct + '% complete</p>' +
+        '<div style="margin-top:9px">' + progressBar(rpct) + '</div></div>' +
+      '<button class="btn primary" data-act="replay-open" data-id="' + resume.id + '">' + ic('play') + 'Resume</button></section>';
+  }
+
+  var toolbar = '<div class="rl-toolbar">' +
+      '<label class="sr-only" for="rl-course">Filter by course</label>' +
+      '<select class="select" id="rl-course" data-change="rl-course">' +
+        '<option value="all"' + (courseId === 'all' ? ' selected' : '') + '>All my courses</option>' +
+        mine.map(function (c) { return '<option value="' + c.id + '"' + (courseId === c.id ? ' selected' : '') + '>' + esc(c.code + ' — ' + c.title) + '</option>'; }).join('') +
+      '</select>' +
+      '<label class="sr-only" for="rl-sort">Sort sessions</label>' +
+      '<select class="select" id="rl-sort" data-change="rl-sort">' +
+        '<option value="recent"' + (sort === 'recent' ? ' selected' : '') + '>Newest first</option>' +
+        '<option value="title"' + (sort === 'title' ? ' selected' : '') + '>Title A–Z</option>' +
+        '<option value="steps"' + (sort === 'steps' ? ' selected' : '') + '>Most steps</option>' +
+      '</select>' +
+      '<span class="count">' + plural(sessions.length, 'session') + '</span></div>';
+
+  var cards = sessions.map(function (s) {
+    var c = getCourse(s.courseId);
+    var inst = getUser(s.instructorId);
+    var prog = S.progress[s.id];
+    var pct = prog ? Math.round(((prog.step + 1) / s.checkpoints.length) * 100) : 0;
+    return '<section class="card rl-card">' + replayThumb(s) +
+      '<div class="row" style="justify-content:space-between"><span class="chip violet">' + esc(c ? c.code : '') + '</span>' +
+        '<span class="chip neutral">' + plural(s.checkpoints.length, 'step') + '</span></div>' +
+      '<h3>' + esc(s.title) + '</h3>' +
+      '<p class="who">' + esc(inst ? inst.name : '') + ' · recorded ' + esc(fmtDate(s.recordedAt)) + '</p>' +
+      '<div class="bar">' + progressBar(pct) + '</div>' +
+      '<div class="resume"><span>' + (prog ? 'Step ' + (prog.step + 1) + ' of ' + s.checkpoints.length + ' · ' + pct + '%' : 'Not started') + '</span>' +
+        '<button class="btn sm ' + (prog ? '' : 'primary') + '" data-act="replay-open" data-id="' + s.id + '">' + ic('play') + (prog ? 'Resume' : 'Start') + '</button></div>' +
+    '</section>';
+  }).join('');
+
   return pageHead('Replay library',
       'Open a recorded session in a player with a timeline, subtitles and a code stage. Each step is a snapshot, not a video.',
       '',
       'Student learning') +
-    '<div class="grid g2">' + sessions.map(function (s) {
-      var c = getCourse(s.courseId);
-      var inst = getUser(s.instructorId);
-      var prog = S.progress[s.id];
-      var pct = prog ? Math.round(((prog.step + 1) / s.checkpoints.length) * 100) : 0;
-      return '<section class="card">' +
-        '<div class="row" style="justify-content:space-between"><span class="chip violet">' + esc(c ? c.code : '') + '</span><span class="mono" style="font-size:11px;color:var(--muted)">' + esc(s.duration) + '</span></div>' +
-        '<h3 style="margin-top:8px">' + esc(s.title) + '</h3>' +
-        '<p class="card-sub">' + esc(inst ? inst.name : '') + ' · ' + plural(s.checkpoints.length, 'checkpoint') + ' · ' + esc(fmtDate(s.recordedAt)) + '</p>' +
-        '<div style="margin-top:10px">' + progressBar(pct) + '<p style="font-size:10.5px;color:var(--muted);margin-top:4px">' + (prog ? 'Resume at step ' + (prog.step + 1) + ' of ' + s.checkpoints.length : 'Not started') + '</p></div>' +
-        '<button class="btn sm primary" style="margin-top:10px" data-act="replay-open" data-id="' + s.id + '">' + ic('play') + (prog ? 'Resume replay' : 'Start replay') + '</button>' +
-      '</section>';
-    }).join('') + '</div>' +
-    '<p class="fine" style="margin-top:12px">Recordings are simulated local records. Progress and personal copies stay in this browser.</p>';
+    cont + toolbar +
+    (sessions.length ? '<div class="rl-grid">' + cards + '</div>' : '<div class="card">' + emptyState('No sessions for this filter', 'Choose another course to see its recordings.') + '</div>') +
+    '<p class="fine" style="margin-top:14px">Recordings are simulated local records. Progress and personal copies stay in this browser.</p>';
 }
 
 function replayPlayerPage(user, s) {
@@ -2708,6 +2812,7 @@ function codingView(user) {
         '</div>' +
       '</aside>' +
       '<div class="ide-main">' +
+        '<div class="ide-work">' +
         '<div class="editor-shell">' +
           '<div class="editor-bar">' +
             '<span class="file">' + ic('file') + esc(proj.active) + '</span>' +
@@ -2729,22 +2834,25 @@ function codingView(user) {
             '</div>' +
           '</div>' +
         '</div>' +
+        '<aside class="ide-preview" aria-label="Live web view">' + previewPanelMarkup(proj) + '</aside>' +
+        '<div class="ide-console">' +
         '<div class="term">' +
           '<div class="term-tabs" role="tablist" aria-label="Output panel">' +
-            ['Terminal','Output','Problems','Web view'].map(function (t) {
+            ['Terminal','Output','Problems'].map(function (t) {
               return '<button role="tab" aria-selected="' + (V.termTab === t) + '" data-act="term-tab" data-tab="' + t + '">' + t + '</button>';
             }).join('') +
-            '<span class="right">' + (V.termTab === 'Web view' ? ic('eye') + 'Sandboxed' : ic('terminal') + 'Simulated') + '</span>' +
+            '<span class="right">' + ic('terminal') + 'Simulated</span>' +
           '</div>' +
-          '<div class="term-body' + (V.termTab === 'Web view' ? ' preview-body' : '') + '" id="term-body" tabindex="0" aria-live="' + (V.termTab === 'Web view' ? 'off' : 'polite') + '">' + termBodyMarkup(proj, code) + '</div>' +
-          (V.termTab === 'Web view' ? '' :
-            '<form class="term-input" id="term-form" autocomplete="off">' +
-              '<span aria-hidden="true">$</span>' +
-              '<label class="sr-only" for="term-cmd">Terminal command</label>' +
-              '<input id="term-cmd" placeholder="help · python main.py · node app.js · clear" autocomplete="off">' +
-            '</form>') +
+          '<div class="term-body" id="term-body" tabindex="0" aria-live="polite">' + termBodyMarkup(proj, code) + '</div>' +
+          '<form class="term-input" id="term-form" autocomplete="off">' +
+            '<span aria-hidden="true">$</span>' +
+            '<label class="sr-only" for="term-cmd">Terminal command</label>' +
+            '<input id="term-cmd" placeholder="help · python main.py · node app.js · clear" autocomplete="off">' +
+          '</form>' +
         '</div>' +
-        '<p class="fine" id="ide-hint">Tab inserts two spaces. Press Ctrl+Space for snippets. The terminal supports help, clear, python main.py and node app.js. The Web view tab renders the HTML, CSS and JavaScript files in a sandboxed frame.</p>' +
+        '<p class="fine" id="ide-hint">Tab inserts two spaces. Press Ctrl+Space for snippets. The terminal is simulated. The live preview renders index.html, styles.css and app.js in a sandboxed frame, and updates 0.7 s after you stop typing.</p>' +
+        '</div>' +
+        '</div>' +
       '</div>' +
     '</div>';
 }
@@ -3695,7 +3803,7 @@ function setIdeStatus(text, running) {
 function runIde() {
   var proj = currentProject();
   var code = proj.contents[proj.active] || '';
-  if (V.termTab !== 'Web view') V.termTab = 'Output';
+  V.termTab = 'Output';
   V.ideRunning = true;
   V.termLog.push({ type:'cmd', text:(proj.language === 'Python' ? 'python ' : 'node ') + proj.active });
   render();
@@ -3708,6 +3816,7 @@ function runIde() {
     V.termLog.push({ type:'out', text:res.output || '(no output)' });
     V.termLog.push({ type:'dim', text:res.note || '' });
     render();
+    refreshWebPreview();
     toast(res.recognized ? 'Run finished (simulated output).' : 'The demo runner cannot execute this code.', res.recognized ? 'ok' : 'warn');
   }, 650);
 }
@@ -3731,20 +3840,27 @@ function webPreviewDoc(proj) {
   }
   return doc;
 }
-function webPreviewMarkup(proj) {
-  if (proj.language !== 'JavaScript' || proj.contents['index.html'] == null) {
-    return '<div class="preview-empty">' + ic('info') +
-      '<div><strong>The web view shows HTML, CSS and JavaScript projects.</strong>' +
-      '<p>This project is ' + esc(proj.language) + '. Use the Terminal tab, or open the JavaScript project to see a page.</p>' +
-      '<button class="btn sm" data-act="ide-project-open" data-id="p2">Open the JavaScript project</button></div></div>';
-  }
+function previewPanelMarkup(proj) {
   var files = ['index.html', 'styles.css', 'app.js'].filter(function (f) { return proj.contents[f] != null; });
-  return '<div class="preview-bar"><span class="files">' +
-      files.map(function (f) { return '<span class="pf">' + ic('file') + esc(f) + '</span>'; }).join('') +
-      '</span><span class="spacer"></span>' +
-      '<button class="btn sm" data-act="ide-preview-refresh">' + ic('refresh') + 'Refresh</button></div>' +
-    '<iframe class="preview-frame" id="ide-preview" title="Web view of the project" sandbox="allow-scripts allow-forms allow-modals" referrerpolicy="no-referrer" srcdoc="' + esc(webPreviewDoc(proj)) + '"></iframe>' +
-    '<p class="preview-note">Sandboxed preview of the files as they are now. No network, no cookies, no access to this app.</p>';
+  var head = '<div class="preview-head">' +
+      '<span class="t">' + ic('eye') + 'Live preview</span>' +
+      '<span class="files">' + files.map(function (f) { return '<span class="pf">' + ic('file') + esc(f) + '</span>'; }).join('') + '</span>' +
+      '<span class="spacer"></span>' +
+      '<button class="pbtn' + (V.pvPhone ? '' : ' on') + '" data-act="pv-device" data-device="desktop" aria-pressed="' + (!V.pvPhone) + '">' + ic('monitor') + 'Desktop</button>' +
+      '<button class="pbtn' + (V.pvPhone ? ' on' : '') + '" data-act="pv-device" data-device="phone" aria-pressed="' + (!!V.pvPhone) + '">' + ic('mobile') + 'Phone</button>' +
+      '<button class="pbtn" data-act="pv-refresh" title="Rebuild the preview now">' + ic('refresh') + 'Refresh</button>' +
+    '</div>';
+  if (proj.language !== 'JavaScript' || proj.contents['index.html'] == null) {
+    return head + '<div class="preview-empty">' + ic('info') +
+      '<div><strong>The live preview shows HTML, CSS and JavaScript projects.</strong>' +
+      '<p>This project is ' + esc(proj.language) + '. The editor and terminal still work. Open the JavaScript project to see a real page.</p>' +
+      '<button class="btn sm" style="background:#1B2130;border-color:#2A3245;color:#DCE3F2" data-act="ide-project-open" data-id="p2">Open the JavaScript project</button></div></div>';
+  }
+  return head +
+    '<div class="preview-stage' + (V.pvPhone ? ' phone' : '') + '">' +
+      '<iframe class="preview-frame" id="ide-preview" title="Live web view of the project" sandbox="allow-scripts allow-forms allow-modals" referrerpolicy="no-referrer" srcdoc="' + esc(webPreviewDoc(proj)) + '"></iframe>' +
+    '</div>' +
+    '<p class="preview-note">Live build of your files in a sandboxed frame. No network, no cookies, no access to this app. Press Run to refresh it.</p>';
 }
 function refreshWebPreview() {
   var frame = document.getElementById('ide-preview');
@@ -3757,7 +3873,7 @@ function schedulePreviewRefresh() {
   previewTimer = setTimeout(refreshWebPreview, 700);
 }
 function termBodyMarkup(proj, code) {
-  if (V.termTab === 'Web view') return webPreviewMarkup(proj);
+  if (V.termTab === 'Web view') return previewPanelMarkup(proj);
   if (V.termTab === 'Output') {
     return V.lastRun ? esc(V.lastRun) : '<span class="dim">No run yet. Press Run to use the simulated runner.</span>';
   }
@@ -4218,6 +4334,19 @@ function onClick(event) {
       break;
     }
     case 'term-tab': V.termTab = el.getAttribute('data-tab'); render(); break;
+    case 'pv-refresh': refreshWebPreview(); break;
+    case 'pv-device': {
+      V.pvPhone = el.getAttribute('data-device') === 'phone';
+      var stage = document.querySelector('.preview-stage');
+      if (stage) stage.classList.toggle('phone', V.pvPhone);
+      var devBtns = document.querySelectorAll('[data-act="pv-device"]');
+      for (var bi = 0; bi < devBtns.length; bi++) {
+        var on = (devBtns[bi].getAttribute('data-device') === 'phone') === V.pvPhone;
+        devBtns[bi].classList.toggle('on', on);
+        devBtns[bi].setAttribute('aria-pressed', String(on));
+      }
+      break;
+    }
     case 'ide-preview-refresh': refreshWebPreview(); break;
     case 'ide-project-open':
       S.ide.project = id; V.termLog = []; V.lastRun = '';
@@ -4306,6 +4435,16 @@ function onChange(event) {
     persist(); render();
     return;
   }
+  if (kind === 'rl-course') {
+    V.rlCourse = el.value;
+    render();
+    return;
+  }
+  if (kind === 'rl-sort') {
+    V.rlSort = el.value;
+    render();
+    return;
+  }
   if (kind === 'rp-speed') {
     V.speed = parseFloat(el.value) || 1;
     if (V.playing) startReplayTimer();
@@ -4361,7 +4500,7 @@ function onInput(event) {
     persistIdeOnly();
     syncEditorChrome();
     maybeSnippets(false);
-    if (V.termTab === 'Web view') schedulePreviewRefresh();
+    schedulePreviewRefresh();
     return;
   }
 }

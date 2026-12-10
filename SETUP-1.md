@@ -369,7 +369,7 @@ Rule: do not start the next phase until the current "done when" is true.
 
 ### Phase 6 — Coding sessions and replay (2–3 weeks)
 
-- [ ] Coding lab: file tree, editor, terminal tabs (Terminal, Output, Problems), and the Web view tab.
+- [ ] Coding lab: file tree, editor, terminal tabs (Terminal, Output, Problems), and a live preview panel beside the code.
 - [ ] Web view: build the page from `index.html`, `styles.css`, and `app.js` in a sandboxed frame.
 - [ ] Serve the frame from a second origin (`preview.<domain>`). Use a strict CSP and `sandbox` without `allow-same-origin`.
 - [ ] Recording flow: create, add checkpoint from the lab, publish.
@@ -523,7 +523,7 @@ Keep the prototype's shape and add the server rules:
 5. Serve the preview page through a `lab` route that checks course access first. A missing project or a wrong course returns 404.
 6. Never put student HTML into the app template with `dangerouslySetInnerHTML` or a raw string. The frame is the only place for it.
 7. No network from the frame. If an exercise needs an image, use a data URL. A fetched image is a request to another server, and it can leak the student's IP.
-8. Rebuild the page on run, on tab change, on the refresh button, and 700 ms after the last edit. Use a short timer, not a keystroke rebuild.
+8. Rebuild the page on run, on file change, on the refresh button, and 700 ms after the last edit. Use a short timer, not a keystroke rebuild.
 9. Label the frame "Sandboxed". The note under it says what it blocks: no network, no cookies, no access to the app.
 10. Log one `audit_events` row when a project is run or previewed. Do not log the file contents.
 
