@@ -430,8 +430,8 @@ td.tnum{font-family:var(--mono); font-size:11.5px; color:var(--ink-soft); white-
 /* Coding lab: code on the left, live web view on the right */
 .ide-work{display:grid; gap:10px; grid-template-columns:minmax(0,1fr); align-items:start; min-width:0}
 .ide-console{display:flex; flex-direction:column; gap:8px; min-width:0}
-@media (min-width:1140px){
-  .ide-work{grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr); grid-template-areas:"code view" "console view"; grid-template-rows:auto minmax(0,1fr)}
+@media (min-width:1240px){
+  .ide-work{grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr); grid-template-areas:"code view" "console view"; grid-template-rows:auto minmax(0,1fr)}
   .ide-work > .editor-shell{grid-area:code}
   .ide-console{grid-area:console; align-self:stretch}
   .ide-preview{grid-area:view; align-self:stretch}
@@ -457,6 +457,7 @@ td.tnum{font-family:var(--mono); font-size:11.5px; color:var(--ink-soft); white-
 .preview-empty p{margin:0 0 9px; color:#8F9AAE; line-height:1.5}
 .preview-empty svg{width:16px; height:16px; color:#8F9AAE; margin-top:2px}
 @media (max-width:620px){ .preview-head .files{display:none} .preview-stage{min-height:320px} }
+@media (min-width:621px) and (max-width:1239px){ .preview-stage{min-height:380px} }
 
 /* Replay library */
 .rl-toolbar{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:14px}
