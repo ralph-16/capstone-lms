@@ -345,7 +345,8 @@ export interface SimResult {
   note: string;
 }
 /** Simulated runner: safe, pattern-based; never executes code. */
-export function runSimulated(code: string, lang?: string): SimResult {
+export function runSimulated(code: string, ...[_lang]: [lang?: string]): SimResult {
+  void _lang;
   const src = String(code || "");
   try {
     if (/class\s+Queue/.test(src) && /def\s+enqueue/.test(src)) {

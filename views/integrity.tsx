@@ -2,7 +2,7 @@
 
 import { Icon } from "@/lib/icons";
 import { clearFilters, exportIntegrityCSV, openModal, setFilter, useDemo } from "@/lib/store";
-import { computeSignal, fmtDT, myCourses, nameOf, plural, reviewLabel } from "@/lib/utils";
+import { computeSignal, myCourses, nameOf, reviewLabel } from "@/lib/utils";
 import { CategoryChip, EmptyState, Kpi, PageHead, PersonCell, ReviewChip } from "@/components/blocks";
 
 export function IntegrityView() {

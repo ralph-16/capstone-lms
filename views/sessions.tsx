@@ -25,7 +25,7 @@ export function SessionsView() {
     if (!rec) return;
     const id = setInterval(() => setTick((t) => t + 1), 1000);
     return () => clearInterval(id);
-  }, [rec?.startedAt]);
+  }, [rec]);
 
   const activeCode = () => {
     const proj = S.ide.files[S.ide.project] || S.ide.files.p2;

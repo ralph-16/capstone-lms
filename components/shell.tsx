@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Mark, Icon } from "@/lib/icons";
@@ -16,10 +16,9 @@ import {
   addAudit,
   toast,
   useDemo,
-  closeModal,
   confirmDialog,
 } from "@/lib/store";
-import { canAccess, fmtDT, initials, NAV, notificationsFor, openCases, PAGE_TITLES, plural, unreadCount } from "@/lib/utils";
+import { canAccess, fmtDT, initials, NAV, notificationsFor, openCases, PAGE_TITLES, unreadCount } from "@/lib/utils";
 import { ModalHost } from "./modals";
 import { RoleChip } from "./blocks";
 import type { DemoState } from "@/lib/types";
@@ -209,8 +208,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               {UI.search.trim() ? (
                 <div className="search-results" id="search-results" role="listbox">
                   {results.length ? (
-                    results.map((r) => (
-                      <button key={r.kind + r.id} className="sr-item" role="option" onClick={() => pick(r)}>
+                    results.map((r, i) => (
+                      <button key={r.kind + r.id} className="sr-item" role="option" aria-selected={i === 0} onClick={() => pick(r)}>
                         <span className="k">{r.kind}</span>
                         <span className="t">{r.label}</span>
                       </button>

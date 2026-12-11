@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { Icon } from "@/lib/icons";
-import { addAudit, confirmDialog, exportAuditCSV, openModal, persist, resetDemo, setFilter, clearFilters, toggleUser, toast, useDemo, setRetention, setConsent } from "@/lib/store";
+import { addAudit, confirmDialog, exportAuditCSV, openModal, resetDemo, setFilter, clearFilters, toggleUser, toast, useDemo, setRetention, setConsent } from "@/lib/store";
 import { INSTITUTION, TERM_LABEL } from "@/lib/seed";
-import { computeSignal, d, fmtDate, fmtDateShort, fmtDT, fmtTime, myCourses, nameOf, plural, reviewLabel } from "@/lib/utils";
+import { computeSignal, d, fmtDateShort, fmtDT, fmtTime, myCourses, nameOf, plural } from "@/lib/utils";
 import { BarChart, CategoryChip, EmptyState, Kpi, LineChart, PageHead, PersonCell, ProgressBar, ReviewChip, RoleChip, SampleTag } from "@/components/blocks";
 import type { DemoState } from "@/lib/types";
 

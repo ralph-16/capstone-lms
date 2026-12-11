@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { Icon } from "@/lib/icons";
 import { PASSWORD, INSTITUTION, TZ } from "@/lib/seed";
-import { closeModal, createUser, decideCase, openModal, saveCourse, saveAssignment, saveExplanation, saveUser, toggleUser, toast, useDemo, confirmDialog, beginRecording, addRecordingCheckpoint } from "@/lib/store";
+import { closeModal, createUser, decideCase, openModal, saveCourse, saveAssignment, saveExplanation, saveUser, toggleUser, toast, useDemo, beginRecording, addRecordingCheckpoint } from "@/lib/store";
 import { ReplayPreview } from "@/views/replay";
-import { categoryTone, computeSignal, durationLabel, fmtDT, fmtDate, fmtDateShort, fmtTime, initials, myCourses, nameOf, plural, reviewLabel, reviewTone } from "@/lib/utils";
-import { Avatar, CategoryChip, PersonCell, RoleChip } from "./blocks";
+import { computeSignal, durationLabel, fmtDT, fmtDate, fmtDateShort, fmtTime, initials, myCourses, nameOf, plural, reviewLabel } from "@/lib/utils";
+import { Avatar, CategoryChip, RoleChip } from "./blocks";
 
 export function ModalHost() {
   const { S, UI } = useDemo();
@@ -172,7 +172,7 @@ export function ModalHost() {
   } else if (m.kind === "case") {
     const s = S.submissions.find((x) => x.id === m.id);
     if (!s) return null;
-    const sig = computeSignal(s.events);
+
     const a = S.assignments.find((x) => x.id === s.assignmentId);
     const c = a ? S.courses.find((x) => x.id === a.courseId) : null;
     const student = S.users.find((u) => u.id === s.studentId);
@@ -350,7 +350,7 @@ export function ModalHost() {
     foot = (
       <>
         <button className="btn danger" onClick={() => toggleUser(u.id)}>{u.status === "Active" ? "Deactivate account" : "Reactivate account"}</button>
-        <button className="btn primary" onClick={() => saveUser(u.id, readUserForm(u.id))}>Save changes</button>
+        <button className="btn primary" onClick={() => saveUser(u.id, readUserForm())}>Save changes</button>
       </>
     );
   } else if (m.kind === "user-new") {
@@ -670,7 +670,7 @@ function fieldValue(id: string) {
   const el = document.getElementById(id) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null;
   return el ? el.value : "";
 }
-function readUserForm(id: string) {
+function readUserForm() {
   const u = document.getElementById("user-form");
   if (!u) return { name: "", email: "", role: "", dept: "", status: "" };
   return { name: fieldValue("uf-name"), email: fieldValue("uf-email"), role: fieldValue("uf-role"), dept: fieldValue("uf-dept"), status: fieldValue("uf-status") };

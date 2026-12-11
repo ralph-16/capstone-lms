@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Icon } from "@/lib/icons";
 import { addAudit, resetReplayCopy, saveReplayCopy, saveReplayProgress, setFilter, toast, useDemo } from "@/lib/store";
-import { fmtDate, fmtTime, getCourse, getSession, getUser, initials, myCourses, nameOf, plural, replayClock, replayCueIndex, replayCues, replayDuration, replayFileName, replayLang, replayStepAt, replayStepStart, runSimulated } from "@/lib/utils";
+import { fmtDate, fmtTime, getCourse, getSession, getUser, initials, myCourses, nameOf, plural, replayClock, replayCueIndex, replayCues, replayDuration, replayFileName, replayStepAt, replayStepStart, runSimulated } from "@/lib/utils";
 import { EmptyState, PageHead, ProgressBar } from "@/components/blocks";
 import type { Session } from "@/lib/types";
 
@@ -200,7 +200,7 @@ function ReplayPlayer({ sessionId }: { sessionId: string }) {
 
   const dur = s ? Math.max(1, replayDuration(s)) : 1;
 
-  const seek = (nt: number) => setT(Math.max(0, Math.min(dur, nt || 0)));
+  const seek = useCallback((nt: number) => setT(Math.max(0, Math.min(dur, nt || 0))), [dur]);
   const jumpTo = (st: number) => {
     if (!s) return;
     const i = Math.max(0, Math.min(s.checkpoints.length - 1, Math.round(st)));
@@ -228,10 +228,10 @@ function ReplayPlayer({ sessionId }: { sessionId: string }) {
       });
     }, 100);
     return () => { if (timer.current) clearInterval(timer.current); };
-  }, [playing, speed, dur, s?.id]);
+  }, [playing, speed, dur, s]);
 
   useEffect(() => {
-    function onKey(e: KeyboardEvent) {
+    const onKey = (e: KeyboardEvent) => {
       if (!s) return;
       const tag = (e.target as HTMLElement)?.tagName;
       if (tag === "TEXTAREA" || tag === "INPUT" || tag === "SELECT") return;
@@ -241,7 +241,7 @@ function ReplayPlayer({ sessionId }: { sessionId: string }) {
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  });
+  }, [s, t, seek]);
 
   if (!s) return null;
   const step = replayStepAt(s, t);

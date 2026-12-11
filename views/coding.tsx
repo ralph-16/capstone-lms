@@ -94,7 +94,6 @@ export function CodingView() {
   const previewTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const code = proj.contents[proj.active] || "";
-  const lang = proj.language === "Python" ? "python" : "javascript";
   const assign = myAssignments(S, user).find((a) => a.courseId === "c2") || myAssignments(S, user)[0];
   const course = assign ? getCourse(S, assign.courseId) : null;
   const checks = practiceChecks(code, proj.active);
