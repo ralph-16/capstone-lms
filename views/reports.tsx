@@ -49,9 +49,9 @@ export function ReportsView() {
           <div style={{ marginTop: 10 }}>
             <BarChart
               rows={[
-                { label: "Low signal", short: "Low", value: bands.low, color: "#9AA6C4" },
-                { label: "Review suggested", short: "Review", value: bands.review, color: "#B97818" },
-                { label: "Elevated signal", short: "Elevated", value: bands.elevated, color: "#6879DE" },
+                { label: "Low signal", short: "Low", value: bands.low, color: "#94A3B8" },
+                { label: "Review suggested", short: "Review", value: bands.review, color: "#8A5A10" },
+                { label: "Elevated signal", short: "Elevated", value: bands.elevated, color: "#2563EB" },
               ]}
               opts={{ label: "Advisory signal distribution", note: "Counts of submissions by advisory band. Sample data." }}
             />
@@ -62,11 +62,11 @@ export function ReportsView() {
           <div className="row" style={{ justifyContent: "space-between" }}><h3>Review outcomes</h3><SampleTag /></div>
           <div style={{ marginTop: 12 }}>
             <DistRows rows={[
-              { label: "No review yet", value: outcomes.none, color: "#B6BECA" },
-              { label: "Needs context", value: outcomes["needs-context"], color: "#B97818" },
-              { label: "Explanation received", value: outcomes["explanation-received"], color: "#3E6FC7" },
-              { label: "Cleared", value: outcomes.cleared, color: "#23865B" },
-              { label: "Follow-up required", value: outcomes["follow-up"], color: "#C44747" },
+              { label: "No review yet", value: outcomes.none, color: "#94A3B8" },
+              { label: "Needs context", value: outcomes["needs-context"], color: "#8A5A10" },
+              { label: "Explanation received", value: outcomes["explanation-received"], color: "#2E5C8A" },
+              { label: "Cleared", value: outcomes.cleared, color: "#146B49" },
+              { label: "Follow-up required", value: outcomes["follow-up"], color: "#B42318" },
             ]} />
           </div>
           <p className="fine">{decided ? "Clear rate among decided cases: " + Math.round((outcomes.cleared / decided) * 100) + "%. " : ""}Sample data, all courses.</p>

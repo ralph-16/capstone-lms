@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 96" width="340" height="96" role="img" aria-label="Provenance — Integrated Learning and Integrity">
+  <rect x="0" y="16" width="64" height="64" rx="15" fill="#FFFFFF"/>
+  <g transform="translate(0 16)">
+    <path d="M20 15.5V48.5" stroke="#1E3A5F" stroke-width="6" stroke-linecap="round"/>
+    <path d="M20 15.5H33C39.6 15.5 45 20.9 45 27.5C45 34.1 39.6 39.5 33 39.5H20" stroke="#1E3A5F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M39 49L42.6 52.5L50 44.5" stroke="#2563EB" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="80" y="53" font-family="Georgia, 'Times New Roman', serif" font-size="33" font-weight="700" letter-spacing="-0.5" fill="#FFFFFF">Provenance</text>
+  <text x="81" y="71" font-family="Inter, Arial, Helvetica, sans-serif" font-size="8.4" letter-spacing="1.75" fill="#93B7DD">INTEGRATED LEARNING &amp; INTEGRITY</text>
+</svg>

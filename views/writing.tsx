@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { Icon } from "@/lib/icons";
 import { confirmDialog, openModal, recordPasteDemo, saveDraft, submitDraft, toast, useDemo } from "@/lib/store";
-import { computeSignal, dueState, fmtDate, fmtDT, fmtDateShort, fmtTime, getAssignment, getCourse, myAssignments, plural, sanitizeHTML, studentSubmission, wordCount } from "@/lib/utils";
+import { computeSignal, dueState, fmtDate, fmtDT, fmtDateShort, fmtTime, getCourse, myAssignments, plural, sanitizeHTML, studentSubmission, wordCount } from "@/lib/utils";
 import { CategoryChip, EmptyState, PageHead, ReviewChip } from "@/components/blocks";
 import { draftKey } from "@/lib/store";
 
@@ -23,7 +23,7 @@ export function WritingView({ assignmentId }: { assignmentId?: string }) {
     if (el && el.dataset.loaded !== loadKey) {
       el.dataset.loaded = loadKey;
       const first = mine[0];
-      const a = (assignmentId && getAssignment(S, assignmentId)) || first;
+      const a = (assignmentId && mine.find((x) => x.id === assignmentId)) || first;
       if (!a) return;
       const sub = studentSubmission(S, a.id, user.id);
       const dr = S.drafts[draftKey(a.id, user.id)];
@@ -42,7 +42,7 @@ export function WritingView({ assignmentId }: { assignmentId?: string }) {
     );
   }
 
-  const a = (assignmentId && getAssignment(S, assignmentId)) || mine[0];
+  const a = (assignmentId && mine.find((x) => x.id === assignmentId)) || mine[0];
   const course = getCourse(S, a.courseId);
   const existingSub = studentSubmission(S, a.id, user.id);
   const key = draftKey(a.id, user.id);

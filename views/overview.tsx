@@ -71,11 +71,11 @@ function AdminOverview() {
           </div>
           <div style={{ marginTop: 12 }}>
             <DistRows rows={[
-              { label: "Cleared after review", value: byOutcome.Cleared, color: "#23865B" },
-              { label: "Follow-up required", value: byOutcome["Follow-up required"], color: "#C44747" },
-              { label: "Explanation received", value: byOutcome["Explanation received"], color: "#3E6FC7" },
-              { label: "Needs context", value: byOutcome["Needs context"], color: "#B97818" },
-              { label: "No review yet", value: byOutcome["No review yet"], color: "#B6BECA" },
+              { label: "Cleared after review", value: byOutcome.Cleared, color: "#146B49" },
+              { label: "Follow-up required", value: byOutcome["Follow-up required"], color: "#B42318" },
+              { label: "Explanation received", value: byOutcome["Explanation received"], color: "#2E5C8A" },
+              { label: "Needs context", value: byOutcome["Needs context"], color: "#8A5A10" },
+              { label: "No review yet", value: byOutcome["No review yet"], color: "#94A3B8" },
             ]} />
           </div>
           <p className="fine">Counts cover the 8 seeded submissions. {decided.length ? "Clear rate among decided cases: " + Math.round((cleared / decided.length) * 100) + "%. " : ""} Sample data only — not an institutional measure.</p>
@@ -245,7 +245,7 @@ function StudentOverview() {
       />
       <div className="grid g-split">
         <div className="stack">
-          <section className="card" style={{ background: "linear-gradient(180deg,#FFFFFF 0%,#FAFBFF 100%)" }}>
+          <section className="card" style={{ background: "linear-gradient(180deg,#FFFFFF 0%,#F5F8FC 100%)" }}>
             <div className="row" style={{ justifyContent: "space-between" }}>
               <div><h3>Continue learning</h3><p className="card-sub">Pick up where you left off</p></div>
               {draft ? <span className="chip info"><span className="dot" />Draft saved {fmtTime(draft.savedAt || new Date().toISOString())}</span> : null}
@@ -280,7 +280,7 @@ function StudentOverview() {
             )) : <EmptyState title="No open work" msg="Every open assignment has a submission." />}
           </section>
           {myCases.length ? (
-            <section className="card" style={{ borderColor: "#D9E6FC", background: "#F7FAFF" }}>
+            <section className="card" style={{ borderColor: "#D7E2EE", background: "#F5F8FC" }}>
               <h3 style={{ display: "flex", gap: 7, alignItems: "center" }}><Icon name="info" />Advisory signal on your work</h3>
               <p style={{ fontSize: 11.5, color: "var(--ink-soft)", marginTop: 5, lineHeight: 1.5 }}>{myCases.length} of your submissions has an open advisory signal. A signal is not a grade and not a finding. You can read the reasons and add an explanation.</p>
               <Link className="btn sm" style={{ marginTop: 9 }} href="/writing">See the reasons</Link>

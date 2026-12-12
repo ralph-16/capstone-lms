@@ -123,8 +123,10 @@ export function ReplayLibraryView() {
 
 export function ReplayPlayerView({ id }: { id: string }) {
   const { S } = useDemo();
+  const user = S.users.find((u) => u.id === S.sessionUserId) || null;
   const s = getSession(S, id);
-  if (!s) {
+  const inScope = s ? myCourses(S, user).some((c) => c.id === s.courseId) : false;
+  if (!s || !inScope) {
     return (
       <>
         <PageHead title="Replay" lede="Session not found." />
@@ -157,8 +159,10 @@ function PlayerStepLabel({ id }: { id: string }) {
 
 export function ReplayPreview({ sessionId }: { sessionId: Session["id"] }) {
   const { S } = useDemo();
+  const user = S.users.find((u) => u.id === S.sessionUserId) || null;
   const s = getSession(S, sessionId);
-  if (!s) return null;
+  const inScope = s ? myCourses(S, user).some((c) => c.id === s.courseId) : false;
+  if (!s || !inScope) return null;
   const cp = s.checkpoints[0];
   return (
     <div className="player" style={{ boxShadow: "none" }}>

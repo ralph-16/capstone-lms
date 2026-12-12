@@ -1,15 +1,61 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/lib/icons";
 import { PASSWORD, INSTITUTION, TZ } from "@/lib/seed";
 import { closeModal, createUser, decideCase, openModal, saveCourse, saveAssignment, saveExplanation, saveUser, toggleUser, toast, useDemo, beginRecording, addRecordingCheckpoint } from "@/lib/store";
 import { ReplayPreview } from "@/views/replay";
-import { computeSignal, durationLabel, fmtDT, fmtDate, fmtDateShort, fmtTime, initials, myCourses, nameOf, plural, reviewLabel } from "@/lib/utils";
+import { computeSignal, durationLabel, fmtDT, fmtDate, fmtDateShort, fmtTime, fromManilaInput, initials, myCourses, nameOf, plural, reviewLabel, toManilaInput } from "@/lib/utils";
 import { Avatar, CategoryChip, RoleChip } from "./blocks";
 
 export function ModalHost() {
   const { S, UI } = useDemo();
+  const panelRef = useRef<HTMLDivElement>(null);
+  const isOpen = !!UI.modal;
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const panel = panelRef.current;
+    if (!panel) return;
+    const previous = document.activeElement as HTMLElement | null;
+    const focusables = () =>
+      Array.from(
+        panel.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((el) => el.offsetParent !== null);
+    panel.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeModal();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const list = focusables();
+      if (!list.length) {
+        e.preventDefault();
+        panel.focus();
+        return;
+      }
+      const first = list[0];
+      const last = list[list.length - 1];
+      const current = document.activeElement;
+      if (!e.shiftKey && current === last) {
+        e.preventDefault();
+        first.focus();
+      } else if (e.shiftKey && (current === first || current === panel)) {
+        e.preventDefault();
+        last.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      if (previous && document.contains(previous)) previous.focus();
+    };
+  }, [isOpen]);
+
   if (!UI.modal) return null;
   const m = UI.modal;
   let title = "", sub: string | undefined = "", wide = false, slim = false, body: React.ReactNode = null, foot: React.ReactNode = null;
@@ -423,7 +469,7 @@ export function ModalHost() {
 
   return (
     <div className="modal-back" onClick={(e) => { if (e.target === e.currentTarget) closeModal(); }}>
-      <div className={"modal" + (wide ? " wide" : "") + (slim ? " slim" : "")} role="dialog" aria-modal="true" aria-labelledby="modal-title" tabIndex={-1}>
+      <div ref={panelRef} className={"modal" + (wide ? " wide" : "") + (slim ? " slim" : "")} role="dialog" aria-modal="true" aria-labelledby="modal-title" tabIndex={-1}>
         <div className="modal-head">
           <div>
             <h2 id="modal-title">{title}</h2>
@@ -495,7 +541,7 @@ function AssignmentForm({ id }: { id: string | null }) {
     title: a?.title || "",
     courseId: a?.courseId || courses[0]?.id || "",
     type: a?.type || "Reflection",
-    due: a ? new Date(new Date(a.due).getTime() - new Date(a.due).getTimezoneOffset() * 60000).toISOString().slice(0, 16) : "",
+    due: a ? toManilaInput(a.due) : "",
     points: String(a?.points ?? 20),
     instructions: a?.instructions || "",
     disclosure: a?.disclosure || "This assignment has an advisory writing-process monitor. A signal is advisory only.",
@@ -527,7 +573,7 @@ function AssignmentForm({ id }: { id: string | null }) {
       <>
         <button className="btn" onClick={closeModal}>Cancel</button>
         <button className="btn primary" onClick={() => {
-          const err = saveAssignment(id, { ...values, points: Number(values.points) || 0, due: values.due ? new Date(values.due).toISOString() : "" });
+          const err = saveAssignment(id, { ...values, points: Number(values.points) || 0, due: values.due ? fromManilaInput(values.due) : "" });
           if (err) toast(err, "err");
         }}>{a ? "Save changes" : "Create assignment"}</button>
       </>
@@ -573,7 +619,7 @@ function CaseBody({ submissionId, canReview }: { submissionId: string; canReview
       </div>
       <div className="section-head"><h2>Student explanation</h2><p>Written by the student</p></div>
       {s.explanation ? (
-        <div className="notice-card" style={{ borderColor: "#DCE5FA", background: "#F7FAFF" }}>
+        <div className="notice-card" style={{ borderColor: "#D6E0EA", background: "#F5F8FC" }}>
           <p style={{ fontSize: 12.5, color: "var(--ink)" }}>{s.explanation.text}</p>
           <p className="fine">Submitted {fmtDT(s.explanation.at)}</p>
         </div>

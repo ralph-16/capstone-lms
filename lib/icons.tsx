@@ -69,9 +69,10 @@ export function Icon({ name, cls }: { name: string; cls?: string }) {
 
 export function Mark() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M5 19V5h7a4.5 4.5 0 0 1 0 9H5" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="17.5" cy="17.5" r="2.2" fill="#8FA6FF" />
+    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <path d="M20 15.5V48.5" stroke="#fff" strokeWidth="6" strokeLinecap="round" />
+      <path d="M20 15.5H33C39.6 15.5 45 20.9 45 27.5C45 34.1 39.6 39.5 33 39.5H20" stroke="#fff" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M39 49L42.6 52.5L50 44.5" stroke="#93B7DD" strokeWidth="4.2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

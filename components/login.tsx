@@ -11,7 +11,6 @@ export function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("student@provenance.demo");
   const [password, setPassword] = useState(PASSWORD);
-  const [remember, setRemember] = useState(true);
 
   const target = (role?: string) => (role === "IT Staff" ? "/system" : "/overview");
 
@@ -106,10 +105,7 @@ export function LoginPage() {
           <form id="login-form" noValidate onSubmit={submit}>
             <div className="field">
               <label htmlFor="login-email">Email address</label>
-              <input className="input" id="login-email" name="email" type="email" autoComplete="username" value={email} onChange={(e) => { setEmail(e.target.value); setLoginError(""); }} aria-describedby="email-error" />
-              <div id="email-error" className="err" hidden={!UI.loginError}>
-                {UI.loginError}
-              </div>
+              <input className="input" id="login-email" name="email" type="email" autoComplete="username" value={email} onChange={(e) => { setEmail(e.target.value); setLoginError(""); }} aria-describedby="login-error" />
             </div>
             <div className="field">
               <label htmlFor="login-password">Password</label>
@@ -122,18 +118,16 @@ export function LoginPage() {
                   autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  aria-describedby="password-error"
+                  aria-describedby="login-error"
                 />
                 <button type="button" className="pw-toggle" onClick={togglePassword} aria-label={UI.passwordShown ? "Hide password" : "Show password"} aria-pressed={UI.passwordShown}>
                   {UI.passwordShown ? "Hide" : "Show"}
                 </button>
               </div>
-              <div id="password-error" className="err" hidden />
             </div>
-            <label className="check" style={{ marginBottom: 14 }}>
-              <input type="checkbox" id="remember-demo" checked={remember} onChange={(e) => setRemember(e.target.checked)} />
-              <span>Remember this demo session in the browser. This is a local preference only.</span>
-            </label>
+            <div id="login-error" className="err" role="alert" hidden={!UI.loginError} style={{ marginBottom: 10 }}>
+              {UI.loginError}
+            </div>
             <button className="btn primary" type="submit" style={{ width: "100%", padding: 10 }}>
               Sign in
             </button>

@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { PASSWORD, STORAGE_KEY, seedState } from "./seed";
-import type { DemoState, Draft, Role, Submission, User, WritingEvent } from "./types";
+import type { DemoState, Role, Submission, User, WritingEvent } from "./types";
 import { categoryLabel, computeSignal, d, downloadFile, fmtDT, getAssignment, getCourse, getSession, myAssignments, myCourses, nameOf, nowISO, reviewLabel, runSimulated, sanitizeHTML, studentSubmission, toCSV, uid, wordCount } from "./utils";
 
 export type ModalSpec =
@@ -88,12 +88,16 @@ export function persist() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(S));
   } catch {
-    UI = { ...UI, storageOK: false };
+    if (UI.storageOK) {
+      UI = { ...UI, storageOK: false };
+      emit();
+    }
   }
 }
 
 /** Merge saved demo state into the current seed so new starter files still appear. */
 export function loadState() {
+  if (UI.ready) return;
   let loaded: DemoState;
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -409,10 +413,13 @@ export function saveExplanation(id: string, text: string) {
 export function draftKey(assignmentId: string, studentId: string) {
   return assignmentId + ":" + studentId;
 }
+/** Only assignments in the signed-in user's own courses. Never a record outside their scope. */
 export function currentWritingAssignment(pageId: string | null) {
   const user = sessionUser();
   if (!user) return null;
-  return getAssignment(S, pageId) || myAssignments(S, user)[0] || null;
+  const mine = myAssignments(S, user);
+  if (pageId) return mine.find((a) => a.id === pageId) || null;
+  return mine[0] || null;
 }
 export function currentDraftEvents(a: { id: string } | null) {
   const user = sessionUser();
@@ -495,6 +502,7 @@ export function submitDraft(assignmentId: string | null, data: { title: string; 
       explanation: null,
       review: { status: "none", note: "", history: [] },
     });
+    a.submissionCount = (a.submissionCount || 0) + 1;
   }
   addAudit("Submitted writing", a.title, "Submitted");
   persist();
@@ -710,17 +718,4 @@ export function setSessionUserId(id: string | null) {
 export function editSubmissionEvents(id: string) {
   return S.submissions.find((s) => s.id === id)?.events || [];
 }
-export function saveDraftObject(key: string, draft: Draft) {
-  S.drafts[key] = draft;
-  persist();
-}
-export function timeOf(iso: string) {
-  return new Date(iso).getTime();
-}
-export function dueDate(a: { due: string }) {
-  return d(a.due);
-}
 export { computeSignal };
-export function seedStateForReset() {
-  return seedState();
-}

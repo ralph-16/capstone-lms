@@ -177,10 +177,10 @@ export function LineChart({ points, labels, opts }: { points: number[]; labels: 
           const y = padY + f * (h - padY * 2);
           return <line key={f} className="grid-l" x1={padX} x2={w - padX} y1={y} y2={y} />;
         })}
-        <path d={area} fill="rgba(33,99,233,.08)" />
-        <path d={line} fill="none" stroke="#2163E9" strokeWidth="2" strokeLinejoin="round" />
+        <path d={area} fill="rgba(30,58,95,.10)" />
+        <path d={line} fill="none" stroke="#1E3A5F" strokeWidth="2" strokeLinejoin="round" />
         {coords.map((c, i) => (
-          <circle key={i} cx={c[0].toFixed(1)} cy={c[1].toFixed(1)} r="2.6" fill="#2163E9">
+          <circle key={i} cx={c[0].toFixed(1)} cy={c[1].toFixed(1)} r="2.6" fill="#1E3A5F">
             <title>{labels[i] + ": " + points[i] + " events"}</title>
           </circle>
         ))}
@@ -196,7 +196,7 @@ export function LineChart({ points, labels, opts }: { points: number[]; labels: 
       </svg>
       <div className="legend">
         <span>
-          <i style={{ background: "#2163E9" }} />
+          <i style={{ background: "#1E3A5F" }} />
           {(opts && opts.series) || "Weekly events"}
         </span>
         <span style={{ color: "var(--muted)" }}>Hover a point for its value. Sample data.</span>
@@ -222,13 +222,13 @@ export function BarChart({ rows, opts }: { rows: { label: string; value: number;
           const x = padX + i * stepX + (stepX - bw) / 2;
           return (
             <g key={i}>
-              <rect x={x.toFixed(1)} y={(h - padY - bh).toFixed(1)} width={bw.toFixed(1)} height={Math.max(1, bh).toFixed(1)} rx="3" fill={r.color || "#6879DE"}>
+              <rect x={x.toFixed(1)} y={(h - padY - bh).toFixed(1)} width={bw.toFixed(1)} height={Math.max(1, bh).toFixed(1)} rx="3" fill={r.color || "#2563EB"}>
                 <title>{r.label + ": " + r.value}</title>
               </rect>
               <text x={(x + bw / 2).toFixed(1)} y={h - padY + 12} textAnchor="middle">
                 {r.short || r.label}
               </text>
-              <text x={(x + bw / 2).toFixed(1)} y={(h - padY - bh - 5).toFixed(1)} textAnchor="middle" style={{ fill: "#424956", fontWeight: 600 }}>
+              <text x={(x + bw / 2).toFixed(1)} y={(h - padY - bh - 5).toFixed(1)} textAnchor="middle" style={{ fill: "#39465A", fontWeight: 600 }}>
                 {r.value}
               </text>
             </g>
@@ -252,7 +252,7 @@ export function DistRows({ rows }: { rows: { label: string; value: number; color
           <div className="dist-row" key={r.label}>
             <span>{r.label}</span>
             <span className="track">
-              <i style={{ width: pct + "%", background: r.color || "#6879DE" }} />
+              <i style={{ width: pct + "%", background: r.color || "#2563EB" }} />
             </span>
             <span className="num">{r.value}</span>
           </div>

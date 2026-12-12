@@ -24,6 +24,31 @@ export function fmtDT(iso: string) {
 export function nowISO() {
   return new Date().toISOString();
 }
+
+const MANILA_PARTS = new Intl.DateTimeFormat("en-CA", {
+  timeZone: TZ,
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+
+/** Manila wall clock as "YYYY-MM-DDTHH:mm" for <input type="datetime-local">. */
+export function toManilaInput(iso: string) {
+  const parts = MANILA_PARTS.formatToParts(d(iso));
+  const part = (type: string) => parts.find((p) => p.type === type)?.value || "00";
+  return part("year") + "-" + part("month") + "-" + part("day") + "T" + part("hour") + ":" + part("minute");
+}
+
+/** Read a Manila wall clock from <input type="datetime-local"> and return an ISO time. Manila has no daylight saving, so +08:00 is fixed. */
+export function fromManilaInput(value: string) {
+  const v = String(value || "").trim();
+  if (!v) return "";
+  const t = new Date((v.length === 16 ? v + ":00" : v) + "+08:00");
+  return isNaN(t.getTime()) ? "" : t.toISOString();
+}
 export function minutesBetween(a: string, b: string) {
   return Math.round((d(b).getTime() - d(a).getTime()) / 60000);
 }
@@ -296,10 +321,6 @@ export function canAccess(S: DemoState, page: string) {
   if (!user) return false;
   return (NAV[user.role] || []).some((n) => n[0] === page);
 }
-export function routeFor(page: string) {
-  return page === "sysov" ? "/system" : "/" + page;
-}
-
 export function replayDuration(s: Session) {
   const parts = String(s.duration || "0:00").split(":");
   return Math.max(1, (parseInt(parts[0], 10) || 0) * 60 + (parseInt(parts[1], 10) || 0));

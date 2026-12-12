@@ -207,7 +207,7 @@ export function ActivityView() {
           <BarChart
             rows={depts.map((dept) => {
               const n = S.courses.filter((c) => c.dept === dept).reduce((x, c) => x + c.enrolled, 0);
-              return { label: dept, short: dept.split(" ").pop() || dept, value: n, color: "#6879DE" };
+              return { label: dept, short: dept.split(" ").pop() || dept, value: n, color: "#2563EB" };
             })}
             opts={{ label: "Enrolments by department", note: "Sum of seeded section counts." }}
           />

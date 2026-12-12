@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Mark, Icon } from "@/lib/icons";
@@ -18,7 +18,7 @@ import {
   useDemo,
   confirmDialog,
 } from "@/lib/store";
-import { canAccess, fmtDT, initials, NAV, notificationsFor, openCases, PAGE_TITLES, unreadCount } from "@/lib/utils";
+import { canAccess, fmtDT, initials, myAssignments, myCourses, NAV, notificationsFor, openCases, PAGE_TITLES, unreadCount } from "@/lib/utils";
 import { ModalHost } from "./modals";
 import { RoleChip } from "./blocks";
 import type { DemoState } from "@/lib/types";
@@ -45,26 +45,35 @@ const ROUTE_VIEW: Record<string, string> = {
 
 type SearchResult = { kind: string; label: string; page: string; id: string };
 
-function globalSearch(S: DemoState, q: string, userRole?: string): SearchResult[] {
+function globalSearch(S: DemoState, q: string, user: DemoState["users"][number] | null): SearchResult[] {
   const term = q.trim().toLowerCase();
   const out: SearchResult[] = [];
-  if (term.length < 2) return out;
-  const canSeeDirectory = userRole === "Administrator" || userRole === "IT Staff";
-  S.courses.forEach((c) => {
+  if (term.length < 2 || !user) return out;
+  const canSeeDirectory = user.role === "Administrator" || user.role === "IT Staff";
+  const courses = myCourses(S, user);
+  const courseIds = courses.map((c) => c.id);
+  const assignments = myAssignments(S, user);
+  const assignmentIds = assignments.map((a) => a.id);
+  courses.forEach((c) => {
     if ((c.code + " " + c.title + " " + c.section).toLowerCase().includes(term)) out.push({ kind: "Course", label: c.code + " · " + c.title, page: "courses", id: c.id });
   });
-  S.assignments.forEach((a) => {
+  assignments.forEach((a) => {
     if (a.title.toLowerCase().includes(term)) out.push({ kind: "Assignment", label: a.title, page: "assignments", id: a.id });
   });
-  S.users.forEach((u) => {
-    if ((u.name + " " + u.email).toLowerCase().includes(term))
-      out.push({ kind: "Person", label: u.name + " · " + u.role, page: canSeeDirectory ? (userRole === "IT Staff" ? "access" : "users") : "overview", id: u.id });
-  });
+  if (canSeeDirectory) {
+    S.users.forEach((u) => {
+      if ((u.name + " " + u.email).toLowerCase().includes(term))
+        out.push({ kind: "Person", label: u.name + " · " + u.role, page: user.role === "IT Staff" ? "access" : "users", id: u.id });
+    });
+  }
   S.submissions.forEach((s) => {
+    if (!assignmentIds.includes(s.assignmentId)) return;
+    if (user.role === "Student" && s.studentId !== user.id) return;
     const name = S.users.find((u) => u.id === s.studentId)?.name || "Unknown user";
     if ((s.title + " " + name).toLowerCase().includes(term)) out.push({ kind: "Submission", label: s.title + " · " + name, page: canAccess(S, "integrity") ? "integrity" : "writing", id: s.id });
   });
   S.sessions.forEach((s) => {
+    if (!courseIds.includes(s.courseId)) return;
     if (s.title.toLowerCase().includes(term)) out.push({ kind: "Session", label: s.title, page: canAccess(S, "replay") ? "replay" : "sessions", id: s.id });
   });
   return out.slice(0, 8);
@@ -72,9 +81,10 @@ function globalSearch(S: DemoState, q: string, userRole?: string): SearchResult[
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const { S, UI } = useDemo();
+  const [activeResult, setActiveResult] = useState(0);
   const pathname = usePathname();
   const router = useRouter();
-  const view = ROUTE_VIEW[pathname] || "overview";
+  const view = ROUTE_VIEW[pathname] || (pathname.startsWith("/replay/") ? "replay" : "overview");
   const user = S.users.find((u) => u.id === S.sessionUserId) || null;
 
   useEffect(() => {
@@ -92,7 +102,34 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const navItems = NAV[user.role] || [];
   const cases = openCases(S);
   const notifs = notificationsFor(S, user);
-  const results = globalSearch(S, UI.search, user.role);
+  const results = globalSearch(S, UI.search, user);
+  const activeIndex = results.length ? Math.min(activeResult, results.length - 1) : -1;
+  const listOpen = !!UI.search.trim() && results.length > 0;
+  const onSearchKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (results.length) setActiveResult((i) => (Math.min(i, results.length - 1) + 1) % results.length);
+      return;
+    }
+    if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (results.length) setActiveResult((i) => (Math.min(i, results.length - 1) - 1 + results.length) % results.length);
+      return;
+    }
+    if (e.key === "Enter") {
+      const hit = results[activeIndex];
+      if (hit) {
+        e.preventDefault();
+        pick(hit);
+      }
+      return;
+    }
+    if (e.key === "Escape" && UI.search) {
+      e.preventDefault();
+      setSearch("");
+      setActiveResult(0);
+    }
+  };
 
   const go = (page: string, id?: string) => {
     router.push(page === "sysov" ? "/system" : "/" + page);
@@ -111,6 +148,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <>
+      <a className="skip" href="#main">Skip to main content</a>
       <div className="app">
         <aside className={"sidebar" + (UI.sidebar ? " open" : "")} id="sidebar" aria-label="Main navigation">
           <div className="side-brand">
@@ -201,15 +239,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 value={UI.search}
                 autoComplete="off"
                 role="combobox"
-                aria-expanded={UI.search.trim() ? !!results.length : false}
+                aria-expanded={listOpen}
                 aria-controls="search-results"
-                onChange={(e) => setSearch(e.target.value)}
+                aria-autocomplete="list"
+                aria-activedescendant={listOpen && activeIndex >= 0 ? "sr-opt-" + activeIndex : undefined}
+                onChange={(e) => { setSearch(e.target.value); setActiveResult(0); }}
+                onKeyDown={onSearchKey}
               />
               {UI.search.trim() ? (
                 <div className="search-results" id="search-results" role="listbox">
                   {results.length ? (
                     results.map((r, i) => (
-                      <button key={r.kind + r.id} className="sr-item" role="option" aria-selected={i === 0} onClick={() => pick(r)}>
+                      <button key={r.kind + r.id} id={"sr-opt-" + i} className="sr-item" role="option" aria-selected={i === activeIndex} tabIndex={-1} onClick={() => pick(r)}>
                         <span className="k">{r.kind}</span>
                         <span className="t">{r.label}</span>
                       </button>
@@ -358,8 +399,4 @@ function ProfileMenu() {
       </button>
     </div>
   );
-}
-
-export function AccessDenied() {
-  return null;
 }

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Provenance app icon">
+  <rect width="512" height="512" fill="#1E3A5F"/>
+  <g transform="translate(51.2 51.2) scale(6.4)">
+    <path d="M20 15.5V48.5" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+    <path d="M20 15.5H33C39.6 15.5 45 20.9 45 27.5C45 34.1 39.6 39.5 33 39.5H20" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M39 49L42.6 52.5L50 44.5" stroke="#93B7DD" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

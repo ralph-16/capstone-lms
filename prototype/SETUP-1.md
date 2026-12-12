@@ -1,5 +1,7 @@
 # SETUP-1.md — Provenance: tech stack, setup, and build plan
 
+> **Deployment note (December 2026).** The current plan uses hosted free tiers only. See [`docs/HOSTING.md`](../docs/HOSTING.md). The local Docker and laptop steps below are historical reference. Do not use them for the deployment plan.
+
 This file turns the single-file prototype (`index.html`) into a real system plan.
 It gives the stack, the data model, the setup steps, the phases, and the tasks.
 
